@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabine de Fotos do Benício</title>
+
+<style>
+
+body{
+margin:0;
+background:#f5f1e6;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:100%;
+max-width:420px;
+padding:20px;
+text-align:center;
+}
+
+h1{
+color:#6b4f2a;
+}
+
+video{
+width:100%;
+border-radius:25px;
+border:8px solid #8aa56c;
+}
+
+button{
+margin-top:20px;
+padding:15px 30px;
+border:none;
+border-radius:40px;
+background:#6b8e23;
+color:white;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🦁 Benício</h1>
+
+<video id="camera" autoplay playsinline></video>
+
+<button onclick="abrirCamera()">
+Abrir câmera
+</button>
+
+</div>
+
+<script>
+
+async function abrirCamera(){
+
+const video=document.getElementById("camera");
+
+const stream=await navigator.mediaDevices.getUserMedia({
+video:{
+facingMode:"user"
+}
+});
+
+video.srcObject=stream;
+
+}
+
+</script>
+
+</body>
+</html>
